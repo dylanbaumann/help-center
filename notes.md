@@ -1,0 +1,4 @@
+# Using only CodeRabbit’s documentation, identify the root cause of why CodeRabbit is not performing a code review on this pull request.
+1. It looks like Code Reviews are disable unless you're merging a branch into the "default" branch. In this case, the default is `main`, and since we're merging from a Branch to another Branch (neither the default one), then Coderabbit doesn't run. Coderabbit itself told us this in the PR's comment.
+2. That said, I was curious if it *was* possible to allow non-default branches, so I looked through the CodeRabbit docs for the "auto_review" property to see what other settings we had access to. I noticed that "base_branches" was an option, which lets us use regex to match other branches. So we could add base_branches: - "help-center-base" if we wanted to allow this, I think.
+	- I added this to the `.coderabbit.yaml` file, then pushed it to the Task-2 branch, then awaited CodeRabbit to run again
